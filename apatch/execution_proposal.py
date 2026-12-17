@@ -19,6 +19,7 @@ from typing import Any, Mapping, Optional
 from apatch import governed_work as G
 
 SCHEMA = "trustchain.apatch-studio.execution-intent.v1"
+REWARDED_SCHEMA = "trustchain.apatch-studio.execution-intent.v2"
 ACCEPTANCE_SCHEMA = "apatch.execution-proposal-acceptance.v1"
 PURPOSE = "apatch_studio.execution_intent.issue"
 TTL_SECONDS = 300
@@ -70,8 +71,16 @@ def _unique_pairs(pairs):
 
 
 def validate_execution_proposal(document: Mapping[str, Any], *, trusted_keys: Mapping[str, str | bytes], now: Optional[datetime] = None) -> dict[str, Any]:
-    proposal = G._expect_exact_keys(dict(document), _KEYS, "execution proposal")
-    if proposal["schema"] != SCHEMA or not _INTENT_RE.fullmatch(str(proposal["intent_id"])):
+    rewarded = document.get("schema") == REWARDED_SCHEMA
+    keys = _KEYS | {"bounty"} if rewarded else _KEYS
+    proposal = G._expect_exact_keys(dict(document), keys, "execution proposal")
+    if rewarded:
+        reward = G._expect_exact_keys(proposal["bounty"], {"amount", "currency"}, "reward")
+        if (not isinstance(reward["amount"], str) or not isinstance(reward["currency"], str)
+                or not re.fullmatch(r"(?:0|[1-9][0-9]{0,11})\.[0-9]{2}", reward["amount"])
+                or not re.fullmatch(r"[A-Z]{3}", reward["currency"])):
+            raise G.GovernedWorkError("reward is invalid")
+    if (not rewarded and proposal["schema"] != SCHEMA) or not _INTENT_RE.fullmatch(str(proposal["intent_id"])):
         raise G.GovernedWorkError("invalid execution proposal identity")
     try:
         if str(uuid.UUID(str(proposal["tenant_id"]))) != proposal["tenant_id"]:

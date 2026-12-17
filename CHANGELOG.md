@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+## [0.8.56]
+
+- Проверка подписанных предложений CoWork v2 включает сумму и валюту вознаграждения. Формат v1 сохранён для предложений без этих полей.
+- Добавлена проверка состава выпуска относительно файлов 0.8.55.
+
 ## [0.8.55] (source candidate)
 
 - Bind verifier results to the selected evidence and its source content.

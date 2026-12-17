@@ -5,6 +5,14 @@ the permitted changes, verification supplies evidence, and signed records bind
 that evidence to the work. Release verification must follow the same rule. A
 scoped result is not permission to rewrite the underlying contract or its tests.
 
+## Core 0.8.56
+
+Run `python scripts/check_public_release_056.py` from the full public checkout.
+The v7 inventory binds the source tree to its Git revision and the 0.8.55
+manifest. Only `apatch/execution_proposal.py` changes among the 284 runtime
+files. Run `python -m pytest tests/test_execution_proposal.py` to check the
+signed v2 reward fields and v1 compatibility.
+
 ## Two explicit evidence scopes
 
 | Profile | Required environment | What a passing profile means |

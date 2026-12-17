@@ -96,7 +96,7 @@
     "apatch/auto_wire.py": "d8f50c882198904908189da48b11c9a279fc20a4d57c601f7c11d67033e02e31",
     "apatch/spec_cross_verify.py": "661b16bc74dff40ccf814ca4f9b4d507866091f480c35186938358a485185436",
     "apatch/plan_worker.py": "da9cab09f52624c2036b26c109ae68e975335e65f417b94c858a6cd4a596f117",
-    "apatch/execution_proposal.py": "ff0649a448c8b13739c8ca5875aca1920d0eaa2f45047bf3ea9a4712ae366f88",
+    "apatch/execution_proposal.py": "36d44aad1d5a60532d7935365b6f8ac59dff55f4cc275789db63ddf202074c76",
     "apatch/concept_clarify.py": "55b365db8dfe4c698c100d37073de0efd0205ccc4156d8b02ddc82b8c8721fd0",
     "apatch/change_budget.py": "2b2407c2f6830b8055693f95d7d5e9ce03e7191757cf8ef030931321ef11c085",
     "apatch/sdd_contract_intake.py": "a493318100574b4bf84cfbb2a9c8284cd497e27405854beace042b25b4262b6e",
