@@ -2,7 +2,7 @@
   "schema": "apatch.public-source.v7",
   "version": "0.8.56",
   "baseline_commit": "c362c012c4b93a24030222305dec08bb37a55c8c",
-  "reviewed_source_commit": "d0a2592ab0445c9fdcd163bf22ac6417640a283d",
+  "reviewed_source_commit": "855d22744c4605e5a3bb482cf60fa05ea39477c1",
   "product_commit": "9399e0e6653c5991045e8668a5952a0653bc7683",
   "historical_public_source": {
     "public_commit": "c362c012c4b93a24030222305dec08bb37a55c8c",
@@ -32389,6 +32389,11 @@
       "after_sha256": "36d44aad1d5a60532d7935365b6f8ac59dff55f4cc275789db63ddf202074c76"
     },
     {
+      "path": "docs/oss-verification-profiles.json",
+      "before_sha256": "67073546bc1bb65a84190182f52e36f7558dcb189b2098b22bd40b4bd7003fb5",
+      "after_sha256": "af9116a8620f3bcd232d68904c31d68de3a91973af36c46c67f59ec82774f775"
+    },
+    {
       "path": "docs/oss-verification.md",
       "before_sha256": "8f2d5cf4dde7e62898a07416fca0629727cb6b006b995b92112a693e2ffc5bbd",
       "after_sha256": "fbb59ccaeed1164dc428f0c411eb6ae793689cb3afda84a11fa3166e4eb5ddfc"
@@ -32401,7 +32406,7 @@
     {
       "path": "scripts/check_public_release_056.py",
       "before_sha256": null,
-      "after_sha256": "448b7c4cffa374dd952298fb5b16b8f7244182a4ab7bd461bf99b6aaaf3ed6fc"
+      "after_sha256": "00864c9359be9e30f15b5f4d0d654d5ede3dc154741b71f1194e5df1a1e343aa"
     },
     {
       "path": "scripts/qualify_oss.py",
@@ -35337,7 +35342,7 @@
     },
     {
       "path": "docs/oss-verification-profiles.json",
-      "sha256": "67073546bc1bb65a84190182f52e36f7558dcb189b2098b22bd40b4bd7003fb5",
+      "sha256": "af9116a8620f3bcd232d68904c31d68de3a91973af36c46c67f59ec82774f775",
       "bytes": 30305,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
@@ -36408,8 +36413,8 @@
     },
     {
       "path": "scripts/check_public_release_056.py",
-      "sha256": "448b7c4cffa374dd952298fb5b16b8f7244182a4ab7bd461bf99b6aaaf3ed6fc",
-      "bytes": 6127,
+      "sha256": "00864c9359be9e30f15b5f4d0d654d5ede3dc154741b71f1194e5df1a1e343aa",
+      "bytes": 6170,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
