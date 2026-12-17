@@ -2,7 +2,7 @@
   "schema": "apatch.public-source.v7",
   "version": "0.8.56",
   "baseline_commit": "c362c012c4b93a24030222305dec08bb37a55c8c",
-  "reviewed_source_commit": "855d22744c4605e5a3bb482cf60fa05ea39477c1",
+  "reviewed_source_commit": "61affdf40a356ee25ac4542ae8454881b1694237",
   "product_commit": "9399e0e6653c5991045e8668a5952a0653bc7683",
   "historical_public_source": {
     "public_commit": "c362c012c4b93a24030222305dec08bb37a55c8c",
@@ -32389,6 +32389,11 @@
       "after_sha256": "36d44aad1d5a60532d7935365b6f8ac59dff55f4cc275789db63ddf202074c76"
     },
     {
+      "path": "docs/README.md",
+      "before_sha256": "6d2e3402e799ad2036639f310618f183090b1030215025bb90a86b9ed3a05eb6",
+      "after_sha256": "249ba82bacb5c1eac92d470e40e2b06045e0fd8d04f05638a57aff73fb25d644"
+    },
+    {
       "path": "docs/oss-verification-profiles.json",
       "before_sha256": "67073546bc1bb65a84190182f52e36f7558dcb189b2098b22bd40b4bd7003fb5",
       "after_sha256": "af9116a8620f3bcd232d68904c31d68de3a91973af36c46c67f59ec82774f775"
@@ -32406,12 +32411,12 @@
     {
       "path": "scripts/check_public_release_056.py",
       "before_sha256": null,
-      "after_sha256": "00864c9359be9e30f15b5f4d0d654d5ede3dc154741b71f1194e5df1a1e343aa"
+      "after_sha256": "19331840b57193a26773bb736c55a15edcbdf5895b96ac7707087d22ed93a173"
     },
     {
       "path": "scripts/qualify_oss.py",
       "before_sha256": "1796399575b343f36689745f925edefbeb94d0cfc19d87bb2b6c385bc91c1451",
-      "after_sha256": "696cb0433fca7fba8adcee09b39d42793eea5c8c3035305bcd92fb6e02cbe9c5"
+      "after_sha256": "f0fc974c5bbff86fa9c2db2b48e0147581f9d95b10458e5755a61f31dcf0695f"
     },
     {
       "path": "tests/test_execution_proposal.py",
@@ -32421,7 +32426,7 @@
     {
       "path": "tests/test_oss_verification_profiles.py",
       "before_sha256": "528588c3115d356e4e93cad00e4eb43be60b97c0930501d1c27888317fbcc6d7",
-      "after_sha256": "a9dddfddecaf78d7822a393397d8a4a85850c2a333328e7e21473628a1ceeb48"
+      "after_sha256": "5cee140e76eae109b5d7a689b26dd6731027c2ba8dafc872dad46ac66414d670"
     },
     {
       "path": "tests/test_public_source_boundary.py",
@@ -34635,8 +34640,8 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "6d2e3402e799ad2036639f310618f183090b1030215025bb90a86b9ed3a05eb6",
-      "bytes": 4689,
+      "sha256": "249ba82bacb5c1eac92d470e40e2b06045e0fd8d04f05638a57aff73fb25d644",
+      "bytes": 4695,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -36413,8 +36418,8 @@
     },
     {
       "path": "scripts/check_public_release_056.py",
-      "sha256": "00864c9359be9e30f15b5f4d0d654d5ede3dc154741b71f1194e5df1a1e343aa",
-      "bytes": 6170,
+      "sha256": "19331840b57193a26773bb736c55a15edcbdf5895b96ac7707087d22ed93a173",
+      "bytes": 6188,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -36518,8 +36523,8 @@
     },
     {
       "path": "scripts/qualify_oss.py",
-      "sha256": "696cb0433fca7fba8adcee09b39d42793eea5c8c3035305bcd92fb6e02cbe9c5",
-      "bytes": 55958,
+      "sha256": "f0fc974c5bbff86fa9c2db2b48e0147581f9d95b10458e5755a61f31dcf0695f",
+      "bytes": 56443,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -39290,8 +39295,8 @@
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
-      "sha256": "a9dddfddecaf78d7822a393397d8a4a85850c2a333328e7e21473628a1ceeb48",
-      "bytes": 52449,
+      "sha256": "5cee140e76eae109b5d7a689b26dd6731027c2ba8dafc872dad46ac66414d670",
+      "bytes": 53629,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
