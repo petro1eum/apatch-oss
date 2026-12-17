@@ -883,3 +883,37 @@ def test_intake_spawn_support_preserves_installed_sdk_and_child_failures(tmp_pat
     assert process["command"][1:4] == ["-I", "-B", "-c"]
     assert process["exit_code"] == (1 if worker_fails else 0)
     assert list(observed["outcomes"].values())[0]["outcome"] == ("failed" if worker_fails else "passed")
+
+
+@pytest.mark.parametrize("group", ["gone", "alive", "denied", "leader_running", "term_denied"])
+def test_darwin_group_cleanup_requires_proof_of_exit(monkeypatch, group):
+    import signal
+    from types import SimpleNamespace
+
+    q = qualifier()
+    calls = []
+
+    def send(pid, sig):
+        assert pid == 42
+        calls.append(sig)
+        if sig == signal.SIGTERM and group != "term_denied":
+            return
+        if sig == 0:
+            if group == "gone":
+                raise ProcessLookupError
+            if group == "alive":
+                return
+        raise PermissionError
+
+    child = SimpleNamespace(pid=42, returncode=None if group == "leader_running" else -15,
+                            wait=lambda timeout: None)
+    monkeypatch.setattr(q, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(q, "os", SimpleNamespace(killpg=send))
+    if group == "gone":
+        q._terminate_group(child)
+        assert calls == [signal.SIGTERM, signal.SIGKILL, 0]
+    else:
+        with pytest.raises(PermissionError):
+            q._terminate_group(child)
+        if group in {"leader_running", "term_denied"}:
+            assert 0 not in calls

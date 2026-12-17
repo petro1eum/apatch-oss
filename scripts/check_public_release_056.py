@@ -20,7 +20,7 @@ SDIST = "8c4561998439c1248dd54a75297ee858f9932d7a5da30480c419b6c8dd09ede6"
 ROOTS = ("apatch/", "apatch_search_workflows/")
 RELEASE_FILES = {
     "CHANGELOG.md", "README.pypi.md", "pyproject.toml",
-    "docs/oss-verification.md", "docs/oss-verification-profiles.json",
+    "docs/README.md", "docs/oss-verification.md", "docs/oss-verification-profiles.json",
     "scripts/check_public_release_056.py", "scripts/qualify_oss.py",
     "tests/test_public_source_boundary.py", "tests/test_public_stabilization_boundary.py",
     "tests/test_oss_verification_profiles.py",

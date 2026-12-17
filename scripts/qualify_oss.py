@@ -475,6 +475,18 @@ def _terminate_group(process):
             os.killpg(process.pid, sig)
         except ProcessLookupError:
             pass
+        except PermissionError:
+            # Darwin can return EPERM while reaping the last group member.
+            # Only accept a vanished group after the leader has exited.
+            if sys.platform != "darwin" or sig != signal.SIGKILL or process.returncode is None:
+                raise
+            time.sleep(0.05)
+            try:
+                os.killpg(process.pid, 0)
+            except ProcessLookupError:
+                pass
+            else:
+                raise
         if sig == signal.SIGTERM:
             try:
                 process.wait(timeout=2)
