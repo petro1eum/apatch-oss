@@ -917,3 +917,29 @@ def test_darwin_group_cleanup_requires_proof_of_exit(monkeypatch, group):
             q._terminate_group(child)
         if group in {"leader_running", "term_denied"}:
             assert 0 not in calls
+
+
+def test_capture_uses_a_private_temporary_directory_per_run(tmp_path, monkeypatch):
+    """Pytest cleanup in one run must not traverse another run's workspaces."""
+    import sys
+
+    q = qualifier()
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    monkeypatch.setenv("TMPDIR", str(shared))
+    env = dict(q.verification_environment(tmp_path), TMPDIR=str(shared))
+    children = []
+    for label in ("suite", "contract"):
+        child = q.run_capture(
+            [sys.executable, "-I", "-c",
+             "import tempfile, pathlib; p = pathlib.Path(tempfile.gettempdir()); "
+             "print(p.resolve()); tempfile.NamedTemporaryFile(delete=False).close()"],
+            cwd=tmp_path, env=env, output=tmp_path, label=label, timeout=10,
+        )
+        assert child["exit_code"] == 0
+        path = Path((tmp_path / (label + ".stdout")).read_text().strip())
+        assert path.parent == tmp_path.resolve() and path != shared.resolve()
+        assert not path.exists()
+        children.append(path)
+    assert children[0] != children[1]
+    assert not list(shared.iterdir())

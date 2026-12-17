@@ -19,7 +19,7 @@ WHEEL = "f2142d3f7d7820b8e5b99300a5e9088fa6daae50666d93d8d678dccd8f63ba48"
 SDIST = "aab037bb45a0d822163eccf9421a04fccfef29030415f7b8e406ef20a6443c5c"
 ROOTS = ("apatch/", "apatch_search_workflows/")
 RELEASE_FILES = {
-    "docs/oss-verification.md",
+    "docs/README.md", "docs/oss-verification.md",
     "scripts/check_public_release_057.py", "scripts/qualify_oss.py",
     "tests/test_public_source_boundary.py", "tests/test_public_stabilization_boundary.py",
     "tests/test_oss_verification_profiles.py",

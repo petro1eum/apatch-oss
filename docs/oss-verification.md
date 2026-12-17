@@ -12,7 +12,8 @@ The v8 inventory binds the candidate to 0.8.56. Only
 `apatch/runtime/attestation.py` changes in the SDK. Check the live policy
 snapshot and repeated signed runs with
 `python -m pytest tests/test_runtime_rfp004.py tests/test_spec_run.py`.
-The original per-command timeout still applies.
+The original per-command timeout still applies. Each verification process uses
+a private temporary directory so pytest cannot clean up a different run's files.
 
 ## Core 0.8.56
 

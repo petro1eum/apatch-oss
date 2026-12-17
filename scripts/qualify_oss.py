@@ -22,6 +22,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 import xml.etree.ElementTree as ET
@@ -463,7 +464,7 @@ def verification_environment(work):
     if os.environ.get("PYTEST_ADDOPTS") or os.environ.get("PYTEST_PLUGINS"):
         raise InventoryError("caller-provided pytest options/plugins are not a qualified full run")
     # Keep secrets, service destinations and user workspace registries out of QA.
-    env = {key: os.environ[key] for key in ("LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT") if key in os.environ}
+    env = {key: os.environ[key] for key in ("LANG", "LC_ALL", "SYSTEMROOT") if key in os.environ}
     if fixture := os.environ.get("APATCH_OSS_SIGNER_FIXTURE"):
         env["SECRETS_SOURCE_ROOT"] = native_signer_fixture(fixture)
     private_home = work / "home"
@@ -510,8 +511,14 @@ def run_capture(command, *, cwd, env, output, label, timeout=1800):
     if not 0 < timeout <= 7200:
         raise InventoryError("invalid verification timeout")
     started = time.time()
-    with (output / (label + ".stdout")).open("xb") as stdout, (output / (label + ".stderr")).open("xb") as stderr:
-        process = subprocess.Popen([str(arg) for arg in command], cwd=cwd, env=env,
+    # Pytest otherwise prunes unrelated runs in the user's shared temp directory.
+    with (
+        tempfile.TemporaryDirectory(prefix="tmp-", dir=output.resolve()) as scratch,
+        (output / (label + ".stdout")).open("xb") as stdout,
+        (output / (label + ".stderr")).open("xb") as stderr,
+    ):
+        process = subprocess.Popen([str(arg) for arg in command], cwd=cwd,
+                                   env=dict(env, TMPDIR=scratch),
                                    stdout=stdout, stderr=stderr, start_new_session=True)
         timed_out = False
         try:
