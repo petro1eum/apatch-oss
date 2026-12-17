@@ -312,6 +312,13 @@ Third-party assets and user extensions retain their respective licenses.
 Publishing or exporting work evidence does not transfer ownership of source,
 private data or professional work, and does not grant external training rights.
 
+## Core 0.8.56 and Studio 0.1.8
+
+CoWork execution intents can carry signed reward terms. Version 2 requires
+a decimal amount with two fractional digits and a three-letter uppercase
+currency code. The exact v1 schema remains supported. Accepting an intent
+records a local decision and does not initiate a payment.
+
 ## Core 0.8.55 and Studio compatibility
 
 Core 0.8.55 includes the shared v1 contract reader used by Studio 0.1.7.
