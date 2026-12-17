@@ -93,3 +93,22 @@ def test_explicit_acceptance_is_idempotent_and_still_opens_no_session(tmp_path):
     assert document["objective"] not in rendered and document["acceptance_criteria"][0] not in rendered
     assert ITEM_ID in rendered and not (tmp_path/".apatch"/"session_state.json").exists()
     assert M.accept_execution_proposal(str(tmp_path),**{**kwargs,"confirmation":f"{ITEM_ID}:8"})["ok"] is False
+
+
+def test_signed_reward_cannot_be_substituted_or_downgraded():
+    import pytest
+    signer = Provider()
+    body, keys = proposal(signer)
+    signature = body.pop('signature')
+    body.update(schema=P.REWARDED_SCHEMA, bounty={'amount': '123.40', 'currency': 'XTS'})
+    data = G._platform_signature_payload(body, purpose=P.PURPOSE)
+    signature['value'] = base64.urlsafe_b64encode(signer.sign(data)).rstrip(b'=').decode()
+    body['signature'] = signature
+    assert P.validate_execution_proposal(body, trusted_keys=keys, now=NOW)['bounty'] == body['bounty']
+    unsigned = {k: v for k, v in body.items() if k != 'bounty'}
+    for attempt in (unsigned, dict(unsigned, schema=P.SCHEMA), dict(body, schema=P.SCHEMA),
+                    dict(body, bounty={'amount': '123.41', 'currency': 'XTS'}),
+                    dict(body, bounty={'amount': '123.40', 'currency': 'USD'}),
+                    dict(body, bounty=dict(body['bounty'], account='other'))):
+        with pytest.raises(G.GovernedWorkError):
+            P.validate_execution_proposal(attempt, trusted_keys=keys, now=NOW)
