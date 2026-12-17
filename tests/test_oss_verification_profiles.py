@@ -926,7 +926,7 @@ def test_capture_uses_a_private_temporary_directory_per_run(tmp_path, monkeypatc
     q = qualifier()
     shared = tmp_path / "shared"
     shared.mkdir()
-    monkeypatch.setenv("TMPDIR", str(shared))
+    (tmp_path / ".trustchain").mkdir()
     env = dict(q.verification_environment(tmp_path), TMPDIR=str(shared))
     children = []
     for label in ("suite", "contract"):
@@ -938,8 +938,15 @@ def test_capture_uses_a_private_temporary_directory_per_run(tmp_path, monkeypatc
         )
         assert child["exit_code"] == 0
         path = Path((tmp_path / (label + ".stdout")).read_text().strip())
-        assert path.parent == tmp_path.resolve() and path != shared.resolve()
+        assert tmp_path.resolve() not in path.parents
         assert not path.exists()
         children.append(path)
     assert children[0] != children[1]
+    assert not list(shared.iterdir())
+
+    # An explicitly misconfigured system temp root must not inherit a ledger either.
+    monkeypatch.setattr(q.tempfile, "tempdir", str(shared))
+    with pytest.raises(q.InventoryError, match="temporary directory"):
+        q.run_capture([sys.executable, "-I", "-c", "raise SystemExit(1)"],
+                      cwd=tmp_path, env=env, output=tmp_path, label="unsafe", timeout=10)
     assert not list(shared.iterdir())

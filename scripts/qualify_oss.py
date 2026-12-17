@@ -513,10 +513,14 @@ def run_capture(command, *, cwd, env, output, label, timeout=1800):
     started = time.time()
     # Pytest otherwise prunes unrelated runs in the user's shared temp directory.
     with (
-        tempfile.TemporaryDirectory(prefix="tmp-", dir=output.resolve()) as scratch,
+        tempfile.TemporaryDirectory(prefix="apatch-qa-") as scratch,
         (output / (label + ".stdout")).open("xb") as stdout,
         (output / (label + ".stderr")).open("xb") as stderr,
     ):
+        # Test workspaces must not inherit a repository or a parent's ledger.
+        if any((parent / marker).exists() for parent in Path(scratch).resolve().parents
+               for marker in (".git", ".apatch", ".trustchain")):
+            raise InventoryError("choose a temporary directory outside a workspace")
         process = subprocess.Popen([str(arg) for arg in command], cwd=cwd,
                                    env=dict(env, TMPDIR=scratch),
                                    stdout=stdout, stderr=stderr, start_new_session=True)
