@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import json
 import os
+from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
-from apatch.doctor import build_trustchain_status, run_doctor
+from apatch.doctor import build_trustchain_status
 from apatch.enforcement import is_enforcement_enabled, notarized_index_path
 from apatch.runtime.domain import SCHEMA_VERSION
 from apatch.runtime.events import events_path, tail_events
@@ -27,16 +28,16 @@ def _read_head(trustchain_dir: str) -> str | None:
 def build_attestation_view(target_dir: str) -> Dict[str, Any]:
     """Cryptographic evidence separate from functional Verification."""
     root = os.path.abspath(target_dir)
-    doctor = run_doctor(root)
-    tc_block = doctor.get("trustchain") or {}
     tc = TrustChainHelper(root, auto_init=False)
+    # Use the same live status as doctor without probing MCP and compilers per requirement.
+    tc_active = tc.has_trustchain()
     enforcement_on = is_enforcement_enabled(root)
     trustchain_status = build_trustchain_status(
         root,
-        tc_active=tc.has_trustchain(),
+        tc_active=tc_active,
         enforcement_on=enforcement_on,
     )
-    head = _read_head(tc.trustchain_dir) if tc.has_trustchain() else None
+    head = _read_head(tc.trustchain_dir) if tc_active else None
     notary = notarized_index_path(root)
     recent = [
         e for e in tail_events(root, limit=10)
@@ -66,7 +67,7 @@ def build_attestation_view(target_dir: str) -> Dict[str, Any]:
         },
         "recent_events": recent,
         "events_log": events_path(root),
-        "doctor_trustchain": tc_block,
+        "doctor_trustchain": deepcopy(trustchain_status),
     }
 
 

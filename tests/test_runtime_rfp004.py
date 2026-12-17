@@ -68,6 +68,32 @@ def test_enrich_emits_mutation_applied(tmp_path):
     assert "AttestationCommitted" in types
 
 
+def test_attestation_uses_fresh_trustchain_status_without_environment_probes(tmp_path, monkeypatch):
+    from apatch import doctor
+    from apatch.enforcement import write_enforcement_config
+    from apatch.trustchain_helper import TrustChainHelper
+
+    def unexpected_probe(*args, **kwargs):
+        raise AssertionError("attestation must not launch environment diagnostics")
+
+    monkeypatch.setattr(doctor, "detect_toolchain", unexpected_probe)
+    monkeypatch.setattr("apatch.mcp_health.build_mcp_health", unexpected_probe)
+    root = str(tmp_path)
+    for mode in ("audit_pending", "audit", "enforce"):
+        if mode == "audit":
+            TrustChainHelper(root, auto_init=True)
+        if mode == "enforce":
+            write_enforcement_config(root)
+        view = build_attestation_view(root)
+        expected = doctor.build_trustchain_status(
+            root, tc_active=mode != "audit_pending", enforcement_on=mode == "enforce",
+        )
+        assert view["doctor_trustchain"] == expected
+        assert view["attestation"]["mode"] == mode
+        assert view["attestation"]["behaviors"] == expected["behaviors"]
+        assert view["attestation"]["behaviors"] is not view["doctor_trustchain"]["behaviors"]
+
+
 def test_attestation_view_schema(tmp_path):
     view = build_attestation_view(str(tmp_path))
     assert view["ok"] is True

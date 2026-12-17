@@ -200,7 +200,7 @@
     "apatch/runtime/__init__.py": "f1139e0d7b057cd5a647d0db11f634f258fe0d5c57205bd385252c6b0dd0d6b5",
     "apatch/runtime/runtime.py": "a4ee1c2752d6b6278274f661d219806f740c06802d7dd7cefa086d889a8993ea",
     "apatch/runtime/state_machine.py": "1af5cf6079fd7407788fe4e8a17c9b04129d246fad4ca39243965bb9cde82a5a",
-    "apatch/runtime/attestation.py": "a6adf37d362ec2f6d41f7e1e92d68f1084ebdab223e24f2b8a058ed0494d0566",
+    "apatch/runtime/attestation.py": "da958b8cb5da1b5bb717eda2082a207cefd3748855e433cfd198cbb128217dea",
     "apatch/runtime/errors.py": "83284709b51ddba86648e535f388f5d5f76fff5ed5f0fb93df12a6f26d97217b",
     "apatch/runtime/hints.py": "4b68264cc5cb1be5dda8d4d2c573f867631a6ad535f84a1c8ec4e59456d1c5bc",
     "apatch/runtime/namespace.py": "a920f54312b4ab003e4e3f79a003b104264373aca8d65d0011e433b8db2e776c",
