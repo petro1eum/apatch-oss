@@ -261,3 +261,38 @@ def test_source_guidance_still_rejects_missing_required_statements(tmp_path):
             with pytest.raises(AssertionError):
                 _assert_source_agent_guidance(tmp_path)
             path.write_text(complete)
+
+
+@pytest.mark.parametrize("race", ["gone", "exited", "alive", "timeout", "denied", "non_darwin"])
+def test_probe_cleanup_distinguishes_group_exit_from_permission_denial(monkeypatch, race):
+    import signal
+    from types import SimpleNamespace
+    from apatch.mcp import runtime_probe as probe
+
+    calls = []
+
+    def send(pid, sig):
+        assert pid == 42
+        calls.append(sig)
+        if race == "gone" or (sig == 0 and race == "exited"):
+            raise ProcessLookupError
+        if sig == 0 and race == "alive":
+            return
+        raise PermissionError
+
+    def wait(*, timeout):
+        assert 0 < timeout <= 0.2
+        if race == "timeout":
+            raise subprocess.TimeoutExpired("probe", timeout)
+        return 0
+
+    child = SimpleNamespace(pid=42, wait=wait)
+    monkeypatch.setattr(probe, "os", SimpleNamespace(killpg=send))
+    monkeypatch.setattr(probe, "sys", SimpleNamespace(platform="linux" if race == "non_darwin" else "darwin"))
+    if race in {"gone", "exited"}:
+        probe._signal_probe_group(child, signal.SIGTERM)
+    else:
+        with pytest.raises(PermissionError):
+            probe._signal_probe_group(child, signal.SIGTERM)
+    expected = [signal.SIGTERM, 0] if race in {"exited", "alive", "denied"} else [signal.SIGTERM]
+    assert calls == expected
