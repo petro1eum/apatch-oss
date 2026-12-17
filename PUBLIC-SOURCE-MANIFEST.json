@@ -2,8 +2,8 @@
   "schema": "apatch.public-source.v8",
   "version": "0.8.57",
   "baseline_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
-  "reviewed_source_commit": "2a18e29976682a74e2d2ae0fc316814a6d6dee61",
-  "product_commit": "6941cbf82909ed0323c4ff59f98c55ea56470a7f",
+  "reviewed_source_commit": "9005c4b5c25cca25aa5c2f342a0d6b3720b64f8e",
+  "product_commit": "82f00c03867bdcf5482c463f44e235085572d73f",
   "historical_public_source": {
     "public_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
     "manifest_sha256": "f8faf352cf245e7197deddaf9cfb31a5b422618ff995f5f5a826b10ac73e4b40",
@@ -40456,16 +40456,22 @@
   "generated_artifacts_excluded": true,
   "self_excluded": "PUBLIC-SOURCE-MANIFEST.json",
   "runtime_files_total": 284,
-  "runtime_files_unchanged": 283,
+  "runtime_files_unchanged": 282,
   "runtime_files_added": [],
   "runtime_files_modified": [
+    "apatch/mcp/runtime_probe.py",
     "apatch/runtime/attestation.py"
   ],
   "release_delta": [
     {
       "path": "CHANGELOG.md",
       "before_sha256": "aba6167ce9d1592957adefddf2e659bf636eb3dd9092394d1a2f3d97e2a3eb77",
-      "after_sha256": "12ceaf0193a6c153111fd736fdd2e362437307d929c995114559d8d2690675a2"
+      "after_sha256": "da4d24379687da7c5d78d5604b81c4d10672f0492bcd44415d20b1c9a1fd13df"
+    },
+    {
+      "path": "apatch/mcp/runtime_probe.py",
+      "before_sha256": "5e226b6cc99aca13e9c6b29eb5a203815c19bdad09e651c1fe6f6bda350b6636",
+      "after_sha256": "57908c237aab419fae43d5885c3010c24881e57c33fdd4a569fc0ae2ce0a22da"
     },
     {
       "path": "apatch/runtime/attestation.py",
@@ -40480,12 +40486,12 @@
     {
       "path": "docs/oss-verification-profiles.json",
       "before_sha256": "af9116a8620f3bcd232d68904c31d68de3a91973af36c46c67f59ec82774f775",
-      "after_sha256": "185adf37d597a669a556c79526b0e0d416cdef97c3bd17ccc9151cae423899ad"
+      "after_sha256": "d57a5db1d5730b7c6f6179ae479b33c42c6bf5d0769f6bf72c713bd84e67c370"
     },
     {
       "path": "docs/oss-verification.md",
       "before_sha256": "fbb59ccaeed1164dc428f0c411eb6ae793689cb3afda84a11fa3166e4eb5ddfc",
-      "after_sha256": "c59727d19cb07a463fa178cac1e79e70d9a1180eb5ca326dd630b0fb430742d4"
+      "after_sha256": "b0dcfe81c6406341382030632f59032ed9efeb15ace8b53c7138fe566a895eae"
     },
     {
       "path": "pyproject.toml",
@@ -40495,12 +40501,17 @@
     {
       "path": "scripts/check_public_release_057.py",
       "before_sha256": null,
-      "after_sha256": "ef69a23a5d2dbbb9c8a6d4508bc77d32220cd769d6489917fd79477cb0500c42"
+      "after_sha256": "6080a9fc8f07d86d1641d99f03b1edf94592007ac000f31ef6400e61fecada32"
     },
     {
       "path": "scripts/qualify_oss.py",
       "before_sha256": "f0fc974c5bbff86fa9c2db2b48e0147581f9d95b10458e5755a61f31dcf0695f",
       "after_sha256": "a1ce71c4dc5eada0764fe3155f3f22337adbe42cf52bc805c758efc10adefec6"
+    },
+    {
+      "path": "tests/test_mcp_runtime_identity.py",
+      "before_sha256": "611ed204565d7e155e5b86c404c6d5d7e775984db31cbfe57857720268c46d3a",
+      "after_sha256": "40d5721e53f6bc2805798a73fa073c18f0d5f97ac3ff781eab8dd7636f235baa"
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
@@ -40638,8 +40649,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "12ceaf0193a6c153111fd736fdd2e362437307d929c995114559d8d2690675a2",
-      "bytes": 69253,
+      "sha256": "da4d24379687da7c5d78d5604b81c4d10672f0492bcd44415d20b1c9a1fd13df",
+      "bytes": 69545,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -41716,10 +41727,10 @@
     },
     {
       "path": "apatch/mcp/runtime_probe.py",
-      "sha256": "5e226b6cc99aca13e9c6b29eb5a203815c19bdad09e651c1fe6f6bda350b6636",
-      "bytes": 10410,
+      "sha256": "57908c237aab419fae43d5885c3010c24881e57c33fdd4a569fc0ae2ce0a22da",
+      "bytes": 11233,
       "mode": "0o644",
-      "runtime_baseline_unchanged": true
+      "runtime_baseline_unchanged": false
     },
     {
       "path": "apatch/mcp/sanitize.py",
@@ -43431,15 +43442,15 @@
     },
     {
       "path": "docs/oss-verification-profiles.json",
-      "sha256": "185adf37d597a669a556c79526b0e0d416cdef97c3bd17ccc9151cae423899ad",
+      "sha256": "d57a5db1d5730b7c6f6179ae479b33c42c6bf5d0769f6bf72c713bd84e67c370",
       "bytes": 30305,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
     {
       "path": "docs/oss-verification.md",
-      "sha256": "c59727d19cb07a463fa178cac1e79e70d9a1180eb5ca326dd630b0fb430742d4",
-      "bytes": 10225,
+      "sha256": "b0dcfe81c6406341382030632f59032ed9efeb15ace8b53c7138fe566a895eae",
+      "bytes": 10270,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -44509,8 +44520,8 @@
     },
     {
       "path": "scripts/check_public_release_057.py",
-      "sha256": "ef69a23a5d2dbbb9c8a6d4508bc77d32220cd769d6489917fd79477cb0500c42",
-      "bytes": 6215,
+      "sha256": "6080a9fc8f07d86d1641d99f03b1edf94592007ac000f31ef6400e61fecada32",
+      "bytes": 6246,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -47260,8 +47271,8 @@
     },
     {
       "path": "tests/test_mcp_runtime_identity.py",
-      "sha256": "611ed204565d7e155e5b86c404c6d5d7e775984db31cbfe57857720268c46d3a",
-      "bytes": 11602,
+      "sha256": "40d5721e53f6bc2805798a73fa073c18f0d5f97ac3ff781eab8dd7636f235baa",
+      "bytes": 12910,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
