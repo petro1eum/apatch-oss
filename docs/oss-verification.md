@@ -8,8 +8,8 @@ scoped result is not permission to rewrite the underlying contract or its tests.
 ## Core 0.8.57 (source candidate)
 
 Run `python scripts/check_public_release_057.py` from the full checkout.
-The v8 inventory binds the candidate to 0.8.56. Only
-`apatch/runtime/attestation.py` changes in the SDK. Check the live policy
+The v8 inventory binds the candidate to 0.8.56. The runtime changes are limited to
+`apatch/runtime/attestation.py` and `apatch/mcp/runtime_probe.py`. Check the live policy
 snapshot and repeated signed runs with
 `python -m pytest tests/test_runtime_rfp004.py tests/test_spec_run.py`.
 The original per-command timeout still applies. Each verification process uses

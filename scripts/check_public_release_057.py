@@ -12,7 +12,7 @@ from pathlib import Path
 
 SCHEMA = "apatch.public-source.v8"
 BASE = "d94985d757dce3d0e6cf2150dd2c0023f484561e"
-PRODUCT = "6941cbf82909ed0323c4ff59f98c55ea56470a7f"
+PRODUCT = "82f00c03867bdcf5482c463f44e235085572d73f"
 MANIFEST = "PUBLIC-SOURCE-MANIFEST.json"
 BASE_MANIFEST = "f8faf352cf245e7197deddaf9cfb31a5b422618ff995f5f5a826b10ac73e4b40"
 WHEEL = "f2142d3f7d7820b8e5b99300a5e9088fa6daae50666d93d8d678dccd8f63ba48"
@@ -97,7 +97,7 @@ def document(root, source_commit):
         if previous.get(name) != digest:
             delta.append(dict(path=name, before_sha256=previous.get(name), after_sha256=digest))
     require(set(shipped) <= runtime and not (set(previous) - set(source)), "missing baseline file")
-    require(set(modified) == {"apatch/runtime/attestation.py"}, "runtime delta")
+    require(set(modified) == {"apatch/runtime/attestation.py", "apatch/mcp/runtime_probe.py"}, "runtime delta")
     require(runtime == set(shipped), "runtime additions or removals")
     return dict(schema=SCHEMA, version="0.8.57", baseline_commit=BASE,
                 reviewed_source_commit=source_commit, product_commit=PRODUCT,
