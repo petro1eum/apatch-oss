@@ -2,7 +2,7 @@
   "schema": "apatch.public-source.v8",
   "version": "0.8.57",
   "baseline_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
-  "reviewed_source_commit": "2f53e4075129e1b5e44887a6eb51085eec0d3fda",
+  "reviewed_source_commit": "2a18e29976682a74e2d2ae0fc316814a6d6dee61",
   "product_commit": "6941cbf82909ed0323c4ff59f98c55ea56470a7f",
   "historical_public_source": {
     "public_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
@@ -40500,12 +40500,12 @@
     {
       "path": "scripts/qualify_oss.py",
       "before_sha256": "f0fc974c5bbff86fa9c2db2b48e0147581f9d95b10458e5755a61f31dcf0695f",
-      "after_sha256": "c92ae662fcbe11add2b8b6dbe61b243fa99898fc5be766b8207ef5abddf64b10"
+      "after_sha256": "a1ce71c4dc5eada0764fe3155f3f22337adbe42cf52bc805c758efc10adefec6"
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
       "before_sha256": "5cee140e76eae109b5d7a689b26dd6731027c2ba8dafc872dad46ac66414d670",
-      "after_sha256": "5fbc33e68c71bccef46f4470cf303108d7f882646fe92ae4b6905acdf6b82735"
+      "after_sha256": "828fc33f7bae0b97a4fa787658423dbaed8ac07a1f3e79df64d65cf6d2fc12eb"
     },
     {
       "path": "tests/test_public_source_boundary.py",
@@ -44614,8 +44614,8 @@
     },
     {
       "path": "scripts/qualify_oss.py",
-      "sha256": "c92ae662fcbe11add2b8b6dbe61b243fa99898fc5be766b8207ef5abddf64b10",
-      "bytes": 57341,
+      "sha256": "a1ce71c4dc5eada0764fe3155f3f22337adbe42cf52bc805c758efc10adefec6",
+      "bytes": 57642,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -47386,8 +47386,8 @@
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
-      "sha256": "5fbc33e68c71bccef46f4470cf303108d7f882646fe92ae4b6905acdf6b82735",
-      "bytes": 54783,
+      "sha256": "828fc33f7bae0b97a4fa787658423dbaed8ac07a1f3e79df64d65cf6d2fc12eb",
+      "bytes": 55172,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
