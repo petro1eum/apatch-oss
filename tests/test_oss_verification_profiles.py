@@ -67,7 +67,7 @@ def test_inventory_is_exact_and_hash_bound(tmp_path, change):
                                        "apatch.public-source.v3": 269,
                                        "apatch.public-source.v4": 280, "apatch.public-source.v5": 281,
                                        "apatch.public-source.v6": 284,
-                                       "apatch.public-source.v7": 284}[schema]
+                                       "apatch.public-source.v7": 284, "apatch.public-source.v8": 284}[schema]
     assert len(inv['source_files']) == 2
     assert [row['dependency'] for row in inv['existing_optional_skips']] == ['tree_sitter_java']
     source = source_fixture(tmp_path, inv)
@@ -822,7 +822,7 @@ def test_intake_source_inventory_matches_every_declared_runtime_byte():
                                               "apatch.public-source.v3": 269,
                                               "apatch.public-source.v4": 280, "apatch.public-source.v5": 281,
                                               "apatch.public-source.v6": 284,
-                                              "apatch.public-source.v7": 284}[schema]
+                                              "apatch.public-source.v7": 284, "apatch.public-source.v8": 284}[schema]
     assert result["profile_passed"] is False and result["release_authorized"] is False
 
 
@@ -917,3 +917,36 @@ def test_darwin_group_cleanup_requires_proof_of_exit(monkeypatch, group):
             q._terminate_group(child)
         if group in {"leader_running", "term_denied"}:
             assert 0 not in calls
+
+
+def test_capture_uses_a_private_temporary_directory_per_run(tmp_path, monkeypatch):
+    """Pytest cleanup in one run must not traverse another run's workspaces."""
+    import sys
+
+    q = qualifier()
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (tmp_path / ".trustchain").mkdir()
+    env = dict(q.verification_environment(tmp_path), TMPDIR=str(shared))
+    children = []
+    for label in ("suite", "contract"):
+        child = q.run_capture(
+            [sys.executable, "-I", "-c",
+             "import tempfile, pathlib; p = pathlib.Path(tempfile.gettempdir()); "
+             "print(p.resolve()); tempfile.NamedTemporaryFile(delete=False).close()"],
+            cwd=tmp_path, env=env, output=tmp_path, label=label, timeout=10,
+        )
+        assert child["exit_code"] == 0
+        path = Path((tmp_path / (label + ".stdout")).read_text().strip())
+        assert tmp_path.resolve() not in path.parents
+        assert not path.exists()
+        children.append(path)
+    assert children[0] != children[1]
+    assert not list(shared.iterdir())
+
+    # An explicitly misconfigured system temp root must not inherit a ledger either.
+    monkeypatch.setattr(q.tempfile, "tempdir", str(shared))
+    with pytest.raises(q.InventoryError, match="temporary directory"):
+        q.run_capture([sys.executable, "-I", "-c", "raise SystemExit(1)"],
+                      cwd=tmp_path, env=env, output=tmp_path, label="unsafe", timeout=10)
+    assert not list(shared.iterdir())

@@ -19,6 +19,29 @@ import time
 from typing import Any
 
 
+def _signal_probe_group(process: subprocess.Popen, sig: int) -> None:
+    """Signal only the probe's private process group, preserving real denials."""
+    try:
+        os.killpg(process.pid, sig)
+    except ProcessLookupError:
+        # The child exited between poll and killpg. The caller still waits.
+        return
+    except PermissionError as denied:
+        # Darwin can report EPERM while reaping the last group member.
+        # Require both a reaped leader and a vanished group before proceeding.
+        if sys.platform != "darwin":
+            raise
+        try:
+            process.wait(timeout=0.1)
+        except subprocess.TimeoutExpired:
+            raise denied from None
+        try:
+            os.killpg(process.pid, 0)
+        except ProcessLookupError:
+            return
+        raise
+
+
 def probe_configured_server(workspace: str, *, timeout: float = 15.0) -> dict[str, Any]:
     from apatch.mcp.workspace_launcher import canonical_exec_argv
     from apatch.mcp_health import _probe_interpreter, _validate_config
@@ -183,13 +206,13 @@ def probe_configured_server(workspace: str, *, timeout: float = 15.0) -> dict[st
                     if os.name == 'nt':
                         process.terminate()
                     else:
-                        os.killpg(process.pid, signal.SIGTERM)
+                        _signal_probe_group(process, signal.SIGTERM)
                 process.wait(timeout=2)
             except subprocess.TimeoutExpired:
                 if os.name == 'nt':
                     process.kill()
                 else:
-                    os.killpg(process.pid, signal.SIGKILL)
+                    _signal_probe_group(process, signal.SIGKILL)
                 process.wait(timeout=2)
             result['child_reaped'] = process.poll() is not None
             if process.stdin:

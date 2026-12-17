@@ -22,6 +22,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 import xml.etree.ElementTree as ET
@@ -301,13 +302,22 @@ def public_files(source):
 # available from the public OSS repository, never the local repository's object
 # directory, configuration, workspaces, keys, hooks or private/dangling refs.
 PUBLIC_SOURCE_REPOSITORY = "https://github.com/petro1eum/apatch-oss.git"
-PUBLIC_INSTALLED_SCHEMAS = {"apatch.public-source.v" + str(i) for i in (3, 4, 5, 6, 7)}
+PUBLIC_INSTALLED_SCHEMAS = {"apatch.public-source.v" + str(i) for i in (3, 4, 5, 6, 7, 8)}
 
 
 def _snapshot_public_provenance(source, destination):
     manifest = read_json(source / "PUBLIC-SOURCE-MANIFEST.json")
     if manifest.get("schema") not in PUBLIC_INSTALLED_SCHEMAS:
         return
+    source_057 = None
+    if manifest["schema"] == "apatch.public-source.v8":
+        source_057 = manifest.get("reviewed_source_commit")
+        if (not isinstance(source_057, str) or not re.fullmatch(r"[0-9a-f]{40}", source_057)
+                or manifest["baseline_commit"] != "d94985d757dce3d0e6cf2150dd2c0023f484561e"):
+            raise InventoryError("invalid 0.8.57 source provenance")
+        manifest = manifest["historical_public_source"]["manifest"]
+        if manifest.get("schema") != "apatch.public-source.v7" or manifest.get("version") != "0.8.56":
+            raise InventoryError("invalid 0.8.57 baseline")
     source_056 = None
     if manifest["schema"] == "apatch.public-source.v7":
         source_056 = manifest.get("reviewed_source_commit")
@@ -344,7 +354,7 @@ def _snapshot_public_provenance(source, destination):
                           capture_output=True, text=True, timeout=30, env=environment)
     if head.returncode or re.fullmatch(r"[0-9a-f]{40}\n?", head.stdout) is None:
         raise InventoryError("public source checkout has no exact commit")
-    commit = source_056 or source_055 or ("a06a47d5059029d5016f925af988e1fcf4a981c3" if is_stabilization else head.stdout.strip())
+    commit = source_057 or source_056 or source_055 or ("a06a47d5059029d5016f925af988e1fcf4a981c3" if is_stabilization else head.stdout.strip())
     ancestor = subprocess.run(["git", *options, "-C", str(source), "merge-base", "--is-ancestor", anchor, commit],
                               capture_output=True, timeout=30, env=environment)
     if ancestor.returncode:
@@ -454,7 +464,7 @@ def verification_environment(work):
     if os.environ.get("PYTEST_ADDOPTS") or os.environ.get("PYTEST_PLUGINS"):
         raise InventoryError("caller-provided pytest options/plugins are not a qualified full run")
     # Keep secrets, service destinations and user workspace registries out of QA.
-    env = {key: os.environ[key] for key in ("LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT") if key in os.environ}
+    env = {key: os.environ[key] for key in ("LANG", "LC_ALL", "SYSTEMROOT") if key in os.environ}
     if fixture := os.environ.get("APATCH_OSS_SIGNER_FIXTURE"):
         env["SECRETS_SOURCE_ROOT"] = native_signer_fixture(fixture)
     private_home = work / "home"
@@ -501,8 +511,18 @@ def run_capture(command, *, cwd, env, output, label, timeout=1800):
     if not 0 < timeout <= 7200:
         raise InventoryError("invalid verification timeout")
     started = time.time()
-    with (output / (label + ".stdout")).open("xb") as stdout, (output / (label + ".stderr")).open("xb") as stderr:
-        process = subprocess.Popen([str(arg) for arg in command], cwd=cwd, env=env,
+    # Pytest otherwise prunes unrelated runs in the user's shared temp directory.
+    with (
+        tempfile.TemporaryDirectory(prefix="apatch-qa-") as scratch,
+        (output / (label + ".stdout")).open("xb") as stdout,
+        (output / (label + ".stderr")).open("xb") as stderr,
+    ):
+        # Test workspaces must not inherit a repository or a parent's ledger.
+        if any((parent / marker).exists() for parent in Path(scratch).resolve().parents
+               for marker in (".git", ".apatch", ".trustchain")):
+            raise InventoryError("choose a temporary directory outside a workspace")
+        process = subprocess.Popen([str(arg) for arg in command], cwd=cwd,
+                                   env=dict(env, TMPDIR=scratch),
                                    stdout=stdout, stderr=stderr, start_new_session=True)
         timed_out = False
         try:

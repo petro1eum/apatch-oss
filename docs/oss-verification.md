@@ -5,6 +5,16 @@ the permitted changes, verification supplies evidence, and signed records bind
 that evidence to the work. Release verification must follow the same rule. A
 scoped result is not permission to rewrite the underlying contract or its tests.
 
+## Core 0.8.57 (source candidate)
+
+Run `python scripts/check_public_release_057.py` from the full checkout.
+The v8 inventory binds the candidate to 0.8.56. The runtime changes are limited to
+`apatch/runtime/attestation.py` and `apatch/mcp/runtime_probe.py`. Check the live policy
+snapshot and repeated signed runs with
+`python -m pytest tests/test_runtime_rfp004.py tests/test_spec_run.py`.
+The original per-command timeout still applies. Each verification process uses
+a private temporary directory so pytest cannot clean up a different run's files.
+
 ## Core 0.8.56
 
 Run `python scripts/check_public_release_056.py` from the full public checkout.
