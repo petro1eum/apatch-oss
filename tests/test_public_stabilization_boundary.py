@@ -3,7 +3,9 @@ import ast,copy,hashlib,json,shutil
 from pathlib import Path
 import pytest
 schema=json.loads((Path(__file__).resolve().parents[1]/'PUBLIC-SOURCE-MANIFEST.json').read_text())['schema']
-if schema=='apatch.public-source.v7':
+if schema=='apatch.public-source.v8':
+ from scripts.check_public_release_057 import validate
+elif schema=='apatch.public-source.v7':
  from scripts.check_public_release_056 import validate
 elif schema=='apatch.public-source.v6':
  from scripts.check_public_release_055 import validate

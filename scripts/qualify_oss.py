@@ -301,13 +301,22 @@ def public_files(source):
 # available from the public OSS repository, never the local repository's object
 # directory, configuration, workspaces, keys, hooks or private/dangling refs.
 PUBLIC_SOURCE_REPOSITORY = "https://github.com/petro1eum/apatch-oss.git"
-PUBLIC_INSTALLED_SCHEMAS = {"apatch.public-source.v" + str(i) for i in (3, 4, 5, 6, 7)}
+PUBLIC_INSTALLED_SCHEMAS = {"apatch.public-source.v" + str(i) for i in (3, 4, 5, 6, 7, 8)}
 
 
 def _snapshot_public_provenance(source, destination):
     manifest = read_json(source / "PUBLIC-SOURCE-MANIFEST.json")
     if manifest.get("schema") not in PUBLIC_INSTALLED_SCHEMAS:
         return
+    source_057 = None
+    if manifest["schema"] == "apatch.public-source.v8":
+        source_057 = manifest.get("reviewed_source_commit")
+        if (not isinstance(source_057, str) or not re.fullmatch(r"[0-9a-f]{40}", source_057)
+                or manifest["baseline_commit"] != "d94985d757dce3d0e6cf2150dd2c0023f484561e"):
+            raise InventoryError("invalid 0.8.57 source provenance")
+        manifest = manifest["historical_public_source"]["manifest"]
+        if manifest.get("schema") != "apatch.public-source.v7" or manifest.get("version") != "0.8.56":
+            raise InventoryError("invalid 0.8.57 baseline")
     source_056 = None
     if manifest["schema"] == "apatch.public-source.v7":
         source_056 = manifest.get("reviewed_source_commit")
@@ -344,7 +353,7 @@ def _snapshot_public_provenance(source, destination):
                           capture_output=True, text=True, timeout=30, env=environment)
     if head.returncode or re.fullmatch(r"[0-9a-f]{40}\n?", head.stdout) is None:
         raise InventoryError("public source checkout has no exact commit")
-    commit = source_056 or source_055 or ("a06a47d5059029d5016f925af988e1fcf4a981c3" if is_stabilization else head.stdout.strip())
+    commit = source_057 or source_056 or source_055 or ("a06a47d5059029d5016f925af988e1fcf4a981c3" if is_stabilization else head.stdout.strip())
     ancestor = subprocess.run(["git", *options, "-C", str(source), "merge-base", "--is-ancestor", anchor, commit],
                               capture_output=True, timeout=30, env=environment)
     if ancestor.returncode:
