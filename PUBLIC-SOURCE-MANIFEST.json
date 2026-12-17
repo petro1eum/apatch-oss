@@ -2,7 +2,7 @@
   "schema": "apatch.public-source.v8",
   "version": "0.8.57",
   "baseline_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
-  "reviewed_source_commit": "a72462f7847260264ecab53be8b1416dc06bd313",
+  "reviewed_source_commit": "2f53e4075129e1b5e44887a6eb51085eec0d3fda",
   "product_commit": "6941cbf82909ed0323c4ff59f98c55ea56470a7f",
   "historical_public_source": {
     "public_commit": "d94985d757dce3d0e6cf2150dd2c0023f484561e",
@@ -40473,6 +40473,11 @@
       "after_sha256": "da958b8cb5da1b5bb717eda2082a207cefd3748855e433cfd198cbb128217dea"
     },
     {
+      "path": "docs/README.md",
+      "before_sha256": "249ba82bacb5c1eac92d470e40e2b06045e0fd8d04f05638a57aff73fb25d644",
+      "after_sha256": "336d2ecf30e3dcc01e654bcd17cb885759778ba40e884ea12eac0a2033012ded"
+    },
+    {
       "path": "docs/oss-verification-profiles.json",
       "before_sha256": "af9116a8620f3bcd232d68904c31d68de3a91973af36c46c67f59ec82774f775",
       "after_sha256": "185adf37d597a669a556c79526b0e0d416cdef97c3bd17ccc9151cae423899ad"
@@ -40480,7 +40485,7 @@
     {
       "path": "docs/oss-verification.md",
       "before_sha256": "fbb59ccaeed1164dc428f0c411eb6ae793689cb3afda84a11fa3166e4eb5ddfc",
-      "after_sha256": "bd5212ea35e36fbc9196a1cee5c4ba5fede5787b591431fa74761db0d1b45620"
+      "after_sha256": "c59727d19cb07a463fa178cac1e79e70d9a1180eb5ca326dd630b0fb430742d4"
     },
     {
       "path": "pyproject.toml",
@@ -40490,17 +40495,17 @@
     {
       "path": "scripts/check_public_release_057.py",
       "before_sha256": null,
-      "after_sha256": "caa7c4a020fad32d1017afda2e557a47a3453f704cfec7e2d41a1834bcbc8e12"
+      "after_sha256": "ef69a23a5d2dbbb9c8a6d4508bc77d32220cd769d6489917fd79477cb0500c42"
     },
     {
       "path": "scripts/qualify_oss.py",
       "before_sha256": "f0fc974c5bbff86fa9c2db2b48e0147581f9d95b10458e5755a61f31dcf0695f",
-      "after_sha256": "31701653aa01d109190e3209047d28a17ed77e52002c5a9a98db8dff72787500"
+      "after_sha256": "c92ae662fcbe11add2b8b6dbe61b243fa99898fc5be766b8207ef5abddf64b10"
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
       "before_sha256": "5cee140e76eae109b5d7a689b26dd6731027c2ba8dafc872dad46ac66414d670",
-      "after_sha256": "b7e6325326779078baba834f15879df5f175d1f961b248e5c58a0036bf69118f"
+      "after_sha256": "5fbc33e68c71bccef46f4470cf303108d7f882646fe92ae4b6905acdf6b82735"
     },
     {
       "path": "tests/test_public_source_boundary.py",
@@ -42719,7 +42724,7 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "249ba82bacb5c1eac92d470e40e2b06045e0fd8d04f05638a57aff73fb25d644",
+      "sha256": "336d2ecf30e3dcc01e654bcd17cb885759778ba40e884ea12eac0a2033012ded",
       "bytes": 4695,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
@@ -43433,8 +43438,8 @@
     },
     {
       "path": "docs/oss-verification.md",
-      "sha256": "bd5212ea35e36fbc9196a1cee5c4ba5fede5787b591431fa74761db0d1b45620",
-      "bytes": 10113,
+      "sha256": "c59727d19cb07a463fa178cac1e79e70d9a1180eb5ca326dd630b0fb430742d4",
+      "bytes": 10225,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -44504,8 +44509,8 @@
     },
     {
       "path": "scripts/check_public_release_057.py",
-      "sha256": "caa7c4a020fad32d1017afda2e557a47a3453f704cfec7e2d41a1834bcbc8e12",
-      "bytes": 6197,
+      "sha256": "ef69a23a5d2dbbb9c8a6d4508bc77d32220cd769d6489917fd79477cb0500c42",
+      "bytes": 6215,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -44609,8 +44614,8 @@
     },
     {
       "path": "scripts/qualify_oss.py",
-      "sha256": "31701653aa01d109190e3209047d28a17ed77e52002c5a9a98db8dff72787500",
-      "bytes": 57086,
+      "sha256": "c92ae662fcbe11add2b8b6dbe61b243fa99898fc5be766b8207ef5abddf64b10",
+      "bytes": 57341,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
@@ -47381,8 +47386,8 @@
     },
     {
       "path": "tests/test_oss_verification_profiles.py",
-      "sha256": "b7e6325326779078baba834f15879df5f175d1f961b248e5c58a0036bf69118f",
-      "bytes": 53693,
+      "sha256": "5fbc33e68c71bccef46f4470cf303108d7f882646fe92ae4b6905acdf6b82735",
+      "bytes": 54783,
       "mode": "0o644",
       "runtime_baseline_unchanged": false
     },
