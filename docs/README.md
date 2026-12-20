@@ -1,6 +1,6 @@
 # APatch documentation
 
-The source version is **0.8.57**. See [PyPI](https://pypi.org/project/apatch/) for published package versions
+The source version is **0.8.58**. See [PyPI](https://pypi.org/project/apatch/) for published package versions
 and the [verification guide](oss-verification.md) for the evidence scope.
 
 APatch turns specification-driven and test-driven agent work into an executable contract:

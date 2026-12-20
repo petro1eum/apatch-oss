@@ -500,6 +500,47 @@ def emit_contribution(
     # (bad trust_level, avatar_id != key_id, economic-layer key, missing proof_ref).
     event.validate()
     base = store_dir or contribution_store_dir()
+    try:
+        return _persist_event(target_dir, event, identity, base)
+    except OSError as exc:
+        # A workspace-write runner may be unable to create or update ~/.trustchain.
+        # Explicit stores, non-work tasks and all other failures keep their semantics.
+        import errno
+
+        bound = any(re.fullmatch(
+            r"project-source-binding:tcpsb_[0-9a-f]{32}@sha256:[0-9a-f]{64}",
+            _artifact_token(value),
+        ) for value in session.get("artifacts") or [])
+        if (store_dir is not None or os.environ.get("APATCH_CONTRIB_STORE", "").strip()
+                or exc.errno not in (errno.EACCES, errno.EPERM, errno.EROFS)
+                or not bound or not identity.get("public_key")):
+            raise
+        from apatch.workspace_receipts import store
+
+        if not event.signature:
+            _sign_local(target_dir, event)
+        return store(target_dir, event.to_dict(), base64.b64decode(identity["public_key"], validate=True))
+
+
+def _sign_local(target_dir: str, event: Any) -> None:
+    signing_error: Optional[Exception] = None
+    try:
+        from apatch.trust_identity import load_local_identity
+
+        ident = load_local_identity(target_dir)
+        if ident is not None and getattr(ident, "key_provider", None) is not None:
+            sign_event(event, ident.key_provider)
+    except Exception as exc:
+        signing_error = exc
+    if event.trust_level in ("attested", "verified") and not event.signature:
+        detail = f": {signing_error}" if signing_error else ""
+        raise RuntimeError(
+            "refusing to persist attested ContributionEvent without Ed25519 signature"
+            + detail
+        )
+
+
+def _persist_event(target_dir: str, event: Any, identity: Dict[str, Any], base: str) -> Dict[str, Any]:
     out_dir = os.path.join(base, identity["key_id"])
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, event.event_id + ".json")
@@ -522,21 +563,7 @@ def emit_contribution(
             )
         return existing
 
-    signing_error: Optional[Exception] = None
-    try:
-        from apatch.trust_identity import load_local_identity
-
-        ident = load_local_identity(target_dir)
-        if ident is not None and getattr(ident, "key_provider", None) is not None:
-            sign_event(event, ident.key_provider)
-    except Exception as exc:
-        signing_error = exc
-    if event.trust_level in ("attested", "verified") and not event.signature:
-        detail = f": {signing_error}" if signing_error else ""
-        raise RuntimeError(
-            "refusing to persist attested ContributionEvent without Ed25519 signature"
-            + detail
-        )
+    _sign_local(target_dir, event)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(event.to_dict(), fh, ensure_ascii=False, indent=2)

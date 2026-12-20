@@ -67,7 +67,7 @@ def test_inventory_is_exact_and_hash_bound(tmp_path, change):
                                        "apatch.public-source.v3": 269,
                                        "apatch.public-source.v4": 280, "apatch.public-source.v5": 281,
                                        "apatch.public-source.v6": 284,
-                                       "apatch.public-source.v7": 284, "apatch.public-source.v8": 284}[schema]
+                                       "apatch.public-source.v7": 284, "apatch.public-source.v8": 284, "apatch.public-source.v9": 285}[schema]
     assert len(inv['source_files']) == 2
     assert [row['dependency'] for row in inv['existing_optional_skips']] == ['tree_sitter_java']
     source = source_fixture(tmp_path, inv)
@@ -822,7 +822,7 @@ def test_intake_source_inventory_matches_every_declared_runtime_byte():
                                               "apatch.public-source.v3": 269,
                                               "apatch.public-source.v4": 280, "apatch.public-source.v5": 281,
                                               "apatch.public-source.v6": 284,
-                                              "apatch.public-source.v7": 284, "apatch.public-source.v8": 284}[schema]
+                                              "apatch.public-source.v7": 284, "apatch.public-source.v8": 284, "apatch.public-source.v9": 285}[schema]
     assert result["profile_passed"] is False and result["release_authorized"] is False
 
 

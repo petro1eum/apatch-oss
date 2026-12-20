@@ -116,7 +116,7 @@
     "apatch/slug_feedback_lint.py": "8742dea4c5914c195d9150b6d0794fd4a8f81ea2e4ef38c312d160e238ea2cbf",
     "apatch/existing_source_intake.py": "d15c821660665794a78b777da378f1aefb90d79695625fa5dc5d82512df0b6c9",
     "apatch/cli_extension.py": "ed9d9b27a200f5cc60d5fb7ae43286c923ddced1637f6c3db91861dae327df62",
-    "apatch/contribution.py": "cedf6f692af16ae86eff4485d8185bbc6d04d00d7b20e4e65f91439826ed8a4b",
+    "apatch/contribution.py": "51b6cdf49aed0e90fbbc2c64f57cc73721749efdf091ba913a63b0cf8ead44eb",
     "apatch/pipeline_run.py": "5d0270b56b290372f20e1ae06aaa30a93d467e9866c4ba581fbd759b5d50d5bd",
     "apatch/notarization_failure.py": "034a39a718957fe65eba6a1e651042ad13eba5e004ba38d6cbd0dd8939fdea0a",
     "apatch/edge_lockstep.py": "91202e276e4e8dc87294f17715478dd6d62ede43a69bd83e06b6d85a20601cac",
@@ -161,7 +161,7 @@
     "apatch/match_session.py": "3e7df4836dd83d1005087e3d44e22cb6d7f9d9e94902b72b9b72802354bd40ce",
     "apatch/avatar_delivery.py": "c69e90b95c829b359566a9a11dff3daca60c4fce7d8fe72db892043764912f0d",
     "apatch/agent_playbooks.py": "c0933cf258f4ebd2add07d26104541c060792a1d6db9d5555e0a6fe2dcab806e",
-    "apatch/governed_work.py": "739539e4d918c3ec7f3a1b2db13697b4c7c56d7362bc39128a7ac07abdd74225",
+    "apatch/governed_work.py": "588292cdbe83a16f7f1590ba69b5b75a477207a91783e3dc96a5d08b10cc35b2",
     "apatch/plan_adherence.py": "657ec142c2a384e635d40455132d3acc50277877f14b6667cf17def3d278bde5",
     "apatch/native_refs.py": "8ae0b22bbf1524c876d48a6b0919696e895c94a947531a9f263390d36f0e780b",
     "apatch/verify_worker.py": "cb4629e4c68af1f1cc62458a2f66e426e673c979082d4038aa6be352363cfecf",
@@ -290,7 +290,8 @@
     "apatch_search_workflows/slug_close.py": "c3fc92218ceb35eef0b28fa2f0e5e891cb96346fd8a58c221d24ebd43cdd3ad0",
     "apatch_search_workflows/feedback_status.py": "50b6373305ced8654f70429749e2b0f85225d2daa72d61133a9fcebfdce2a9e4",
     "apatch_search_workflows/repair_map.py": "806d7a65b94c981618675a2c328a97138d7b1f59469d7c04f58c3408d10428b5",
-    "apatch_search_workflows/slug_cockpit.py": "8570304a483a8745f78da4f2b0867ce2981194e161b6dfc497b46d81c831933c"
+    "apatch_search_workflows/slug_cockpit.py": "8570304a483a8745f78da4f2b0867ce2981194e161b6dfc497b46d81c831933c",
+    "apatch/workspace_receipts.py": "8d31fcfaacf39220316124e75d5a900a363f014eebf00a00291ecc5f91c85848"
   },
   "source_files": {
     "docs/specs/SPEC-AVATAR-CONTRACT-1.md": "b375fe307613f9fc03a0ae6c7e3d00d29b96969f5b4bea8a87927b3fd36df836",
