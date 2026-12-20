@@ -2,7 +2,7 @@
 
 **Give a coding agent a task with a scope and a test you can inspect.** APatch connects a specific requirement to the files an agent may change, the checks it must run and the evidence it produces.
 
-[Install 0.8.57](https://pypi.org/project/apatch/0.8.57/) · [Release notes](https://github.com/petro1eum/apatch-oss/releases/tag/v0.8.57) · [Runtime manual](https://github.com/petro1eum/apatch-oss/blob/main/README.md) · [Documentation index](https://github.com/petro1eum/apatch-oss/blob/main/docs/README.md) · [По-русски](https://github.com/petro1eum/apatch-oss/blob/main/docs/core-quickstart-ru.md)
+[Install 0.8.58](https://pypi.org/project/apatch/0.8.58/) · [Release notes](https://github.com/petro1eum/apatch-oss/releases/tag/v0.8.58) · [Runtime manual](https://github.com/petro1eum/apatch-oss/blob/main/README.md) · [Documentation index](https://github.com/petro1eum/apatch-oss/blob/main/docs/README.md) · [По-русски](https://github.com/petro1eum/apatch-oss/blob/main/docs/core-quickstart-ru.md)
 
 ## Choose your starting point
 
@@ -20,14 +20,14 @@ Use Python 3.10+ on macOS or Linux. Run these commands from a disposable Git che
 ```bash
 python3 -m venv ~/.venvs/apatch-core
 source ~/.venvs/apatch-core/bin/activate
-python -m pip install "apatch[mcp]==0.8.57"
+python -m pip install "apatch[mcp]==0.8.58"
 python -m pip check
 apatch --version
 apatch doctor --target-dir . --json
 apatch spec list --target-dir .
 ```
 
-Expect `apatch, version 0.8.57`. TrustChain is a base dependency. The `mcp` extra adds the editor integration. For a CLI-only installation use `python -m pip install "apatch==0.8.57"`.
+Expect `apatch, version 0.8.58`. TrustChain is a base dependency. The `mcp` extra adds the editor integration. For a CLI-only installation use `python -m pip install "apatch==0.8.58"`.
 
 Read `python_executable`, `workspace`, `enforcement` and `mcp_health` in the diagnostic output. A new checkout may have no specifications or configured MCP process. The editor must also expose the tools in its active session. Keep the report private because it can contain local paths and configuration.
 
@@ -68,4 +68,4 @@ Core uses TrustChain to sign evidence. A reviewer still needs the expected signe
 
 [Connect a project](https://github.com/petro1eum/apatch-oss/blob/main/docs/governed-work-trustchain.md) · [Review the delivery contract](https://github.com/petro1eum/apatch-oss/blob/main/docs/specs/SPEC-COWORK-SELECTIVE-DELIVERY-1.md) · [Check a release](https://github.com/petro1eum/apatch-oss/blob/main/docs/oss-verification.md) · [MIT license](https://github.com/petro1eum/apatch-oss/blob/main/LICENSE)
 
-The GitHub guide tracks the published CLI. The [package README at v0.8.57](https://github.com/petro1eum/apatch-oss/blob/v0.8.57/README.md) and its source inventory describe the release as built.
+The GitHub guide tracks the published CLI. The [package README at v0.8.58](https://github.com/petro1eum/apatch-oss/blob/v0.8.58/README.md) and its source inventory describe the release as built.
