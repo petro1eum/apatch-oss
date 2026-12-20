@@ -1337,7 +1337,25 @@ def _load_source_bound_contributions(
     binding_id = str(binding["binding_id"])
     binding_hash = document_hash(binding)
     selected: Dict[str, Dict[str, Any]] = {}
-    for event in load_events(store_dir):
+    events = load_events(store_dir)
+    if (store_dir is None and not os.environ.get("APATCH_CONTRIB_STORE", "").strip()
+            and hasattr(os, "O_NOFOLLOW") and os.open in os.supports_dir_fd):
+        from apatch.workspace_receipts import load
+
+        existing = {
+            event["session"].get("session_id") for event in events
+            if isinstance(event.get("session"), dict)
+            and isinstance(event["session"].get("session_id"), str)
+        }
+        for session_id in sorted(session_ids - existing):
+            try:
+                provider = _load_local_provider(target_dir, key_provider)
+                receipt = load(target_dir, session_id, provider.get_public_key())
+            except (OSError, ValueError) as exc:
+                raise GovernedWorkError("invalid workspace contribution receipt") from exc
+            if receipt is not None:
+                events.append(receipt)
+    for event in events:
         session = event.get("session") if isinstance(event.get("session"), dict) else {}
         session_id = str(session.get("session_id") or "")
         if session_id not in session_ids:
