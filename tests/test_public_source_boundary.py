@@ -156,6 +156,9 @@ def _validate_intake_release_manifest(manifest, root):
 
 
 def _validate_release_manifest(manifest):
+    if manifest.get('schema') == 'apatch.public-source.v9':
+        from scripts.check_public_release_058 import validate
+        return validate(manifest, ROOT)
     if manifest.get('schema') == 'apatch.public-source.v8':
         from scripts.check_public_release_057 import validate
         return validate(manifest, ROOT)

@@ -5,7 +5,16 @@ the permitted changes, verification supplies evidence, and signed records bind
 that evidence to the work. Release verification must follow the same rule. A
 scoped result is not permission to rewrite the underlying contract or its tests.
 
-## Core 0.8.57 (source candidate)
+## Core 0.8.58
+
+Run `python scripts/check_public_release_058.py` from the full public checkout.
+The v9 inventory compares 285 runtime files against the public 0.8.57 release.
+It adds `apatch/workspace_receipts.py` and changes `apatch/contribution.py` and
+`apatch/governed_work.py`. Check the read-only home case with
+`python -m pytest tests/test_workspace_receipts.py`. A signature or session
+mismatch must stop evidence preparation.
+
+## Core 0.8.57
 
 Run `python scripts/check_public_release_057.py` from the full checkout.
 The v8 inventory binds the candidate to 0.8.56. The runtime changes are limited to
